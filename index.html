@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Range</title>
+  <meta name="description" content="A fast installable arcade shooting game with offline play." />
+  <meta name="theme-color" content="#101416" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Neon Range" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-stage" aria-label="Neon Range shooting game">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Game canvas"></canvas>
+
+      <div class="hud" aria-label="Game status">
+        <div>
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div>
+          <span>Wave</span>
+          <strong id="waveValue">1</strong>
+        </div>
+        <div>
+          <span>Lives</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div>
+          <span>High</span>
+          <strong id="highScoreValue">0</strong>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-panel">
+          <p class="kicker">Neon Range</p>
+          <h1 id="overlayTitle">Hold The Line</h1>
+          <p id="overlayText">Move, aim, and clear incoming drones before they breach your position.</p>
+          <div class="button-row">
+            <button class="primary-button" id="startButton" type="button">Start</button>
+            <button class="secondary-button" id="pauseButton" type="button">Pause</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <button id="leftButton" type="button" aria-label="Move left">‹</button>
+        <button id="fireButton" type="button" aria-label="Fire">●</button>
+        <button id="rightButton" type="button" aria-label="Move right">›</button>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="Controls and upgrades">
+      <div>
+        <p class="panel-label">Loadout</p>
+        <h2>Pulse Cannon</h2>
+      </div>
+      <button class="install-button" id="installButton" type="button" hidden>Install Game</button>
+      <div class="stat-grid">
+        <div>
+          <span>Weapon</span>
+          <strong id="weaponValue">Single</strong>
+        </div>
+        <div>
+          <span>Shield</span>
+          <strong id="shieldValue">0</strong>
+        </div>
+      </div>
+      <div class="keys">
+        <span><b>A</b>/<b>←</b> Move left</span>
+        <span><b>D</b>/<b>→</b> Move right</span>
+        <span><b>Space</b> Fire</span>
+        <span><b>P</b> Pause</span>
+      </div>
+      <p class="note">Blue cores upgrade your weapon. Green cores repair one shield. Orange drones split if ignored.</p>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
